@@ -1,7 +1,50 @@
 // src/pages/Login.jsx
 import { Link } from 'react-router-dom';
+import { useState, useContext } from 'react';
+import { useAuth } from '../context/AuthProvider';
 
 export default function Login() {
+  const { login } = useAuth()
+
+  const [email,setEmail]=useState("")
+  const [password,setPassword]=useState("")
+
+  function handle_login(e){
+    console.log("login form sumit clicked!")
+    e.preventDefault()
+
+    const login_func=async()=>{
+      try{
+        const response=await fetch("http://localhost:8000/auth/login",{
+          method:"POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email:email,
+            password:password
+          })
+        })
+
+        if( ! response.ok ){
+        console.log("Server returned an error:", response.status)
+        return}
+        
+
+        const data=await response.json()
+
+        // localStorage.setItem("access_token", data.access_token)
+        login(data.access_token)
+
+        console.log("login successful!")
+    }
+    catch(error){
+      console.log("Couldn't connect to network!", error)
+    }
+  }
+    login_func()
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-bg px-6 py-12">
       <div className="w-full max-w-[400px] bg-surface border border-white/10 rounded-sm overflow-hidden">
@@ -26,7 +69,7 @@ export default function Login() {
         </div>
 
         {/* Form */}
-        <form className="px-8 pt-6 pb-8">
+        <form className="px-8 pt-6 pb-8" onSubmit={handle_login}>
           <div className="mb-4 text-left">
             <label className="block font-mono text-[11px] uppercase tracking-[0.1em] text-stone mb-2">
               Email
@@ -35,6 +78,7 @@ export default function Login() {
               type="email"
               name="email"
               placeholder="you@example.com"
+              onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-[#241F1A] border border-white/10 text-cream text-sm
                          rounded-sm px-3.5 py-3 outline-none focus:border-amber transition-colors"
             />
@@ -48,6 +92,7 @@ export default function Login() {
               type="password"
               name="password"
               placeholder="••••••••••"
+              onChange={(e) => setPassword(e.target.value)}
               className="w-full bg-[#241F1A] border border-white/10 text-cream text-sm
                          rounded-sm px-3.5 py-3 outline-none focus:border-amber transition-colors"
             />

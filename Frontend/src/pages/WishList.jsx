@@ -1,6 +1,25 @@
 import WishCard from "../components/WishCard";
+import { useEffect } from "react";
+import { useAuth } from "../context/AuthProvider";
+import { useWishlist } from "../context/WishlistContext";
 
 function Wishlist() {
+// const { token, isAuthenticated } = useAuth()
+// console.log(token)
+// console.log(isAuthenticated)
+  const {movies, loading} = useWishlist()
+  // console.log("movies:", movies)
+  // console.log("loading:", loading)
+
+  if (movies.length==0){
+    console.log("empty")
+    return
+  }
+
+  console.log(movies[1])
+  
+
+
   return (
     <div className=" mx-[8%] min-h-screen mt-7">
       <p className="font-mono text-amber text-[11px] tracking-[0.14em] uppercase">
@@ -37,12 +56,10 @@ function Wishlist() {
       </div>
 
     <div className="flex flex-wrap gap-3 ">
-      <WishCard/>
-      <WishCard/>
-      <WishCard/>
-      <WishCard/>
-      <WishCard/>
-      <WishCard/>
+      {movies.map((p,index)=>{
+        return(<WishCard key={index} title={p.title} type={p.type} status={p.status}
+         rating={p.rating} notes={p.notes}  />)
+       }) }
     </div>
 
 
