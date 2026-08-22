@@ -44,7 +44,7 @@ function Landing(){
         <div className='flex flex-row gap-0 p-0 border text-[#3c3b3a] border-[1px]'>
         {arr.map((item)=>{
             return(
-            <LandingCard key={item.id} num={item.num} tit={item.tit} desc={item.desc}/>
+            <LandingCard key={item.num} num={item.num} tit={item.tit} desc={item.desc}/>
         )})}
         </div>
         

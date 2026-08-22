@@ -1,7 +1,48 @@
-// src/pages/Register.jsx
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 
 function Register() {
+  const[name,setName]=useState("")
+  const[email,setEmail]=useState("")
+  const[password,setPassword]=useState("")
+
+  function handle_click(e){
+    console.log("submitted!")
+    e.preventDefault()
+    console.log("form submitted")
+
+    const submit_func = async () => {
+    try {
+      const response = await fetch("http://localhost:8000/auth/register",
+        {method:"POST",
+        headers:{
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          password: password
+        })
+    })
+
+      if (!response.ok) {
+        console.log("Server returned an error:", response.status)
+        return
+      }
+
+      const data = await response.json()
+
+      console.log(data)
+    } catch (error) {
+      console.log("Couldn't connect to network!", error)
+    }
+  }
+
+    submit_func()
+  }
+
+
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-bg px-6 py-12">
       <div className="w-full max-w-[400px] bg-surface border border-white/10 rounded-sm overflow-hidden">
@@ -26,7 +67,7 @@ function Register() {
         </div>
 
         {/* Form */}
-        <form className="px-8 pt-6 pb-8">
+        <form className="px-8 pt-6 pb-8"  onSubmit={handle_click}>
           <div className="mb-4 text-left">
             <label className="block font-mono text-[11px] uppercase tracking-[0.1em] text-stone mb-2">
               Name
@@ -35,6 +76,7 @@ function Register() {
               type="text"
               name="name"
               placeholder="Enter..."
+              onChange={(e) => setName(e.target.value)}
               className="w-full bg-[#241F1A] border border-white/10 text-cream text-sm
                          rounded-sm px-3.5 py-3 outline-none focus:border-amber transition-colors"
             />
@@ -48,6 +90,7 @@ function Register() {
               type="email"
               name="email"
               placeholder="you@example.com"
+              onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-[#241F1A] border border-white/10 text-cream text-sm
                          rounded-sm px-3.5 py-3 outline-none focus:border-amber transition-colors"
             />
@@ -61,6 +104,7 @@ function Register() {
               type="password"
               name="password"
               placeholder="At least 8 characters"
+              onChange={(e) => setPassword(e.target.value)}
               className="w-full bg-[#241F1A] border border-white/10 text-cream text-sm
                          rounded-sm px-3.5 py-3 outline-none focus:border-amber transition-colors"
             />
