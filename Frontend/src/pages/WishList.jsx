@@ -1,26 +1,29 @@
+import AddModal from "../components/AddModal";
 import WishCard from "../components/WishCard";
-import { useEffect } from "react";
-import { useAuth } from "../context/AuthProvider";
 import { useWishlist } from "../context/WishlistContext";
+import { useState } from "react";
 
 function Wishlist() {
-// const { token, isAuthenticated } = useAuth()
-// console.log(token)
-// console.log(isAuthenticated)
   const {movies, loading} = useWishlist()
-  // console.log("movies:", movies)
-  // console.log("loading:", loading)
+  const [showModal, setShowModal] = useState(false)
 
-  if (movies.length==0){
-    console.log("empty")
-    return
-  }
-
+  // if (movies.length===0){
+  //   console.log("empty")
+  //   return
+  // }
   console.log(movies[1])
+  // console.log("movie id:", movies[0].id)
   
+  if (loading) {
+  return <div>Loading...</div>
+}
 
-
+  // function openModal(){
+  //   setShowModal(true)
+  //   {<AddModal/>}
+  // }
   return (
+
     <div className=" mx-[8%] min-h-screen mt-7">
       <p className="font-mono text-amber text-[11px] tracking-[0.14em] uppercase">
         24 Titles
@@ -46,7 +49,7 @@ function Wishlist() {
           <option value="Movies">Movies</option>
           <option value="Series">Series</option>
         </select>
-        <button
+        <button onClick={()=>{setShowModal(true)}}
           className="bg-amber text-[#181310] font-display uppercase tracking-wide
                      text-[13px] font-medium px-5 py-2.5 rounded-sm whitespace-nowrap
                      hover:bg-[#f0af52] transition-colors"
@@ -57,13 +60,19 @@ function Wishlist() {
 
     <div className="flex flex-wrap gap-3 ">
       {movies.map((p,index)=>{
-        return(<WishCard key={index} title={p.title} type={p.type} status={p.status}
+        return(<WishCard key={p.id} id={p.id} title={p.title} type={p.type} status={p.status}
          rating={p.rating} notes={p.notes}  />)
        }) }
     </div>
 
+        {showModal && (
+        <AddModal onClose={() => setShowModal(false)} />
+      )}
 
     </div>
+
+
   );
+
 }
 export default Wishlist;
