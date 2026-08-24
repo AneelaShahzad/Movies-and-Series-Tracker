@@ -173,8 +173,8 @@ Landing
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
-cd Movies_Series_Tracker
+git clone https://github.com/AneelaShahzad/Movies-and-Series-Tracker
+cd Movies-and-Series-Tracker
 ```
 
 ### 2. Backend
@@ -285,3 +285,11 @@ This project helped me understand how a complete full-stack application works:
 Built as a **full-stack learning project** to put React, FastAPI, authentication, and MongoDB together into one complete application.
 
 **React • FastAPI • MongoDB • JWT • Tailwind CSS**
+
+---
+
+## Author
+- Aneela Shahzad
+- https://www.linkedin.com/in/aneela-shahzad-6b7a023b0/
+- aneela.techworks@gmail.com
+- https://github.com/AneelaShahzad
