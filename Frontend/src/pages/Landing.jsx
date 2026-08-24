@@ -1,6 +1,6 @@
 import {DotIcon} from 'lucide-react'
 import LandingCard from '../components/LandingCard'
-
+import { NavLink } from 'react-router-dom'
 function Landing(){
     const arr=[
         {
@@ -37,8 +37,16 @@ function Landing(){
         <p className='text-center'>A quiet ledger for what you've watched, what you're <br/>watching, and the three things you'll forget by next<br/> Tuesday if you don't write them down.</p>
 
         <div className='flex flex-row gap-3'>
-            <button className='bg-[#E8A33D] text-black py-3 px-6 rounded-md'>LOGIN</button>
-            <button className='border border-[#302A24] rounded-md p-3'>CREATE AN ACCOUNT</button>
+            <button className='bg-[#E8A33D] text-black py-3 px-6 rounded-md'>
+                <NavLink to="/login">
+                    LOGIN
+                </NavLink>
+            </button>
+            <button className='border border-[#302A24] rounded-md p-3'>
+                <NavLink to="/register">
+                    CREATE AN ACCOUNT
+                </NavLink>
+            </button>
         </div>
 
         <div className='flex flex-row gap-0 p-0 border text-[#3c3b3a] border-[1px]'>
