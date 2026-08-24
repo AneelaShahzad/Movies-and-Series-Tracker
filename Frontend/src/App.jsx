@@ -7,6 +7,7 @@ import Wishlist from './pages/WishList'
 import Navbar from './components/Navbar'
 import { useEffect } from 'react'
 import AddModal from './components/AddModal'
+import ProtectedRoute from "./components/ProtectedRoute"
 
 function App() {
 //   useEffect(() => {
@@ -42,8 +43,16 @@ function App() {
           <Route path="/" element={<Landing />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/dashboard" 
+          element={<ProtectedRoute>
+                    <Dashboard />
+                  </ProtectedRoute>} 
+          />
+          <Route path="/wishlist" 
+          element={<ProtectedRoute>
+                    <Wishlist />
+                  </ProtectedRoute>} 
+          />
         </Routes>
     </div>
   )

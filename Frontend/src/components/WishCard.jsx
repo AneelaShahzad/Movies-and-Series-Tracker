@@ -8,6 +8,7 @@ function WishCard(props){
     const [isDelModal,setDelModal]=useState(false)
     const {deleteMovie} = useWishlist()
     const [isEditModal, setIsEditModal]=useState(false)
+    // const [statusColor,setStatusColor]=useState("")
 
     // console.log("movie id:", props.id)
 
@@ -18,11 +19,23 @@ function WishCard(props){
         }
     }
 
-    const handleEdit = ()=>{
+    // const handleEdit = ()=>{
 
 
-    }
+    // }
+    let statusColor = ""
 
+    if (props.status === "completed")
+        statusColor = "text-green-900"
+
+    if (props.status === "dropped")
+        statusColor = "text-red-900"
+
+    if (props.status === "watching")
+        statusColor = "text-amber"
+
+    if (props.status === "want_to_watch")
+        statusColor = "text-blue-500"
 
 
     return <div className="border border-[0.5px] border-amber-500 w-[24%] p-5 mt-2 mb-3">
@@ -32,7 +45,7 @@ function WishCard(props){
             <Star className="text-amber"/> 
             <p className="text-[#E8A33D]">{props.rating}</p> 
         </div>
-        <div><p className="text-green-700 py-1">{props.status}</p></div>
+        <div><p className={`${statusColor} py-1`}>{props.status}</p></div>
         <div><p className="text-stone">{props.disc}</p></div>
 
         <div className="flex flex-row py-3 gap-2">

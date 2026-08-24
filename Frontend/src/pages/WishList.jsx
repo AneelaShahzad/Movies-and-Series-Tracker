@@ -4,8 +4,23 @@ import { useWishlist } from "../context/WishlistContext";
 import { useState } from "react";
 
 function Wishlist() {
+
+
   const {movies, loading} = useWishlist()
   const [showModal, setShowModal] = useState(false)
+  const [search,setSearch]=useState("")
+  const [typeFilter,setTypeFilter]=useState("all")
+
+  const filteredMovies = movies.filter((movie) => {
+  const matchesSearch = movie.title
+    .toLowerCase()
+    .includes(search.toLowerCase());
+
+  const matchesType =
+    typeFilter === "all" || movie.type === typeFilter;
+
+  return matchesSearch && matchesType;
+  });
 
   // if (movies.length===0){
   //   console.log("empty")
@@ -13,6 +28,8 @@ function Wishlist() {
   // }
   console.log(movies[1])
   // console.log("movie id:", movies[0].id)
+
+
   
   if (loading) {
   return <div>Loading...</div>
@@ -36,18 +53,22 @@ function Wishlist() {
         <input
           type="text"
           name="text"
+          value={search}
           placeholder="Search your list..."
+          onChange={(e) => setSearch(e.target.value)}
           className="flex-1 text-cream placeholder:text-stone border border-white/10
                      bg-[#241F1A] rounded-sm px-3.5 py-2.5 text-sm outline-none
                      focus:border-amber transition-colors"
         />
         <select
+        value={typeFilter}
+        onChange={(e) => setTypeFilter(e.target.value)}
           className="text-cream border border-white/10 bg-[#241F1A] rounded-sm
                      px-3.5 py-2.5 text-sm outline-none focus:border-amber transition-colors"
         >
-          <option value="All types">All types</option>
-          <option value="Movies">Movies</option>
-          <option value="Series">Series</option>
+          <option value="all">All types</option>
+          <option value="movie">Movies</option>
+          <option value="series">Series</option>
         </select>
         <button onClick={()=>{setShowModal(true)}}
           className="bg-amber text-[#181310] font-display uppercase tracking-wide
@@ -59,7 +80,12 @@ function Wishlist() {
       </div>
 
     <div className="flex flex-wrap gap-3 ">
-      {movies.map((p,index)=>{
+      {filteredMovies.length === 0 && (
+    <p className="text-stone mt-10">
+      No titles found.
+    </p>
+  )}
+      {filteredMovies.map((p,index)=>{
         return(<WishCard key={p.id} id={p.id} title={p.title} type={p.type} status={p.status}
          rating={p.rating} notes={p.notes}  />)
        }) }

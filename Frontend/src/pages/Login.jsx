@@ -2,8 +2,10 @@
 import { Link } from 'react-router-dom';
 import { useState, useContext } from 'react';
 import { useAuth } from '../context/AuthProvider';
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
+  const navigate = useNavigate();
   const { login } = useAuth()
 
   const [email,setEmail]=useState("")
@@ -37,6 +39,8 @@ export default function Login() {
         login(data.access_token)
 
         console.log("login successful!")
+        navigate("/dashboard");
+
     }
     catch(error){
       console.log("Couldn't connect to network!", error)
