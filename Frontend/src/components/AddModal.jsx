@@ -1,18 +1,16 @@
 import { useState } from "react";
-import { useContext } from "react";
 import { useWishlist } from "../context/WishlistContext";
 
 function AddModal({ onClose }) {
-  const { addMovies, loading } = useWishlist()
+  const { addMovies, loading } = useWishlist();
+
   const [title, setTitle] = useState("");
   const [type, setType] = useState("movie");
   const [status, setStatus] = useState("want_to_watch");
   const [rating, setRating] = useState("");
   const [notes, setNotes] = useState("");
 
-  // const {addMovies} = useWishlist()
-
-  const handleSubmit =async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const movieData = {
@@ -23,21 +21,27 @@ function AddModal({ onClose }) {
       notes: notes || null,
     };
 
-    // console.log(movieData);
-    const success = await addMovies(movieData)
+    const success = await addMovies(movieData);
 
-  if (success) {
-    onClose()
-  }
+    if (success) {
+      onClose();
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="w-full max-w-lg bg-[#181310] border border-white/10 rounded-sm p-6 shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-3 sm:px-4 py-4">
+
+      <div
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto
+                   [scrollbar-width:none]
+                   [&::-webkit-scrollbar]:hidden
+                   bg-[#181310] border border-white/10 rounded-sm
+                   p-5 sm:p-6 shadow-xl"
+      >
 
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <p className="text-cream font-display text-xl uppercase tracking-wide">
+        <div className="flex items-center justify-between mb-5 sm:mb-6">
+          <p className="text-cream font-display text-lg sm:text-xl uppercase tracking-wide">
             Add New Movie / Series
           </p>
 
@@ -166,26 +170,30 @@ function AddModal({ onClose }) {
           </div>
 
           {/* Buttons */}
-          <div className="flex justify-end gap-3">
+          <div className="flex flex-col sm:flex-row justify-end gap-3">
+
             <button
               type="button"
               onClick={onClose}
-              className="border border-white/10 text-stone px-5 py-2.5 rounded-sm
-                         text-sm uppercase tracking-wide hover:text-cream
-                         transition-colors"
+              className="w-full sm:w-auto border border-white/10 text-stone
+                         px-5 py-2.5 rounded-sm text-sm uppercase tracking-wide
+                         hover:text-cream transition-colors"
             >
               Cancel
             </button>
 
             <button
               type="submit"
-               disabled={loading}
-              className="bg-amber text-[#181310] font-display uppercase tracking-wide
-                         text-[13px] font-medium px-5 py-2.5 rounded-sm
-                         hover:bg-[#f0af52] transition-colors"
+              disabled={loading}
+              className="w-full sm:w-auto bg-amber text-[#181310]
+                         font-display uppercase tracking-wide text-[13px]
+                         font-medium px-5 py-2.5 rounded-sm
+                         hover:bg-[#f0af52] transition-colors
+                         disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Adding..." : "Add Title"}
             </button>
+
           </div>
 
         </form>

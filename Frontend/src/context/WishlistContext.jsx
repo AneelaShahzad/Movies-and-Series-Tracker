@@ -15,7 +15,7 @@ export function WishlistProvider({ children }) {
     setError(null)
 
     try {
-       await new Promise(resolve => setTimeout(resolve, 1000))
+      //  await new Promise(resolve => setTimeout(resolve, 1000))
       // const response = await fetch("http://localhost:8000/movies/", {
         const response=await fetch(`${import.meta.env.VITE_API_URL}/movies/`,{
         method: "GET",

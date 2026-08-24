@@ -8,8 +8,7 @@ function EditModal({ movie, onClose }) {
   const [rating, setRating] = useState(movie.rating);
   const [notes, setNotes] = useState(movie.notes || "");
 
-  // const { updateMovie } = useWishlist();
-  const { updateMovie, loading } = useWishlist()
+  const { updateMovie, loading } = useWishlist();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,7 +21,6 @@ function EditModal({ movie, onClose }) {
       notes: notes || null,
     };
 
-
     const success = await updateMovie(movie.id, movieData);
 
     if (success) {
@@ -31,11 +29,18 @@ function EditModal({ movie, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="w-full max-w-lg bg-[#181310] border border-white/10 rounded-sm p-6 shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-3 sm:px-4 py-4">
 
-        <div className="flex items-center justify-between mb-6">
-          <p className="text-cream font-display text-xl uppercase tracking-wide">
+      <div
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto
+                   [scrollbar-width:none]
+                   [&::-webkit-scrollbar]:hidden
+                   bg-[#181310] border border-white/10 rounded-sm
+                   p-5 sm:p-6 shadow-xl"
+      >
+
+        <div className="flex items-center justify-between mb-5 sm:mb-6">
+          <p className="text-cream font-display text-lg sm:text-xl uppercase tracking-wide">
             Edit Movie / Series
           </p>
 
@@ -145,16 +150,19 @@ function EditModal({ movie, onClose }) {
               onChange={(e) => setNotes(e.target.value)}
               rows={5}
               className="w-full bg-[#241F1A] border border-white/10 text-cream text-sm
-              rounded-sm px-3.5 py-3 outline-none focus:border-amber resize-none"
+                         rounded-sm px-3.5 py-3 outline-none focus:border-amber
+                         resize-none"
             />
           </div>
 
-          <div className="flex justify-end gap-3">
+          <div className="flex flex-col sm:flex-row justify-end gap-3">
+
             <button
               type="button"
               onClick={onClose}
-              className="border border-white/10 text-stone px-5 py-2.5 rounded-sm
-                         text-sm uppercase tracking-wide hover:text-cream"
+              className="w-full sm:w-auto border border-white/10 text-stone
+                         px-5 py-2.5 rounded-sm text-sm uppercase tracking-wide
+                         hover:text-cream"
             >
               Cancel
             </button>
@@ -162,12 +170,15 @@ function EditModal({ movie, onClose }) {
             <button
               type="submit"
               disabled={loading}
-              className="bg-amber text-[#181310] font-display uppercase tracking-wide
-                         text-[13px] font-medium px-5 py-2.5 rounded-sm
-                         hover:bg-[#f0af52]"
+              className="w-full sm:w-auto bg-amber text-[#181310]
+                         font-display uppercase tracking-wide text-[13px]
+                         font-medium px-5 py-2.5 rounded-sm
+                         hover:bg-[#f0af52]
+                         disabled:opacity-50 disabled:cursor-not-allowed"
             >
-             {loading ? "Saving..." : "Save Changes"}
+              {loading ? "Saving..." : "Save Changes"}
             </button>
+
           </div>
 
         </form>

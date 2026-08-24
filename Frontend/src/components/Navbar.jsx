@@ -10,8 +10,9 @@ function Navbar() {
       : "text-yellow-100"
 
   return (
-    <div className="bg-[#0D0B09] h-[20%] border-b border-gray-800 text-yellow-100 p-5">
-      <ul className="flex flex-row justify-evenly">
+    <div className="bg-[#0D0B09] border-b border-gray-800 text-yellow-100 px-4 py-4 sm:p-5">
+
+      <ul className="flex flex-row flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:justify-evenly sm:gap-0">
 
         <li>
           <NavLink to="/" className={navStyle}>
