@@ -10,34 +10,10 @@ import AddModal from './components/AddModal'
 import ProtectedRoute from "./components/ProtectedRoute"
 
 function App() {
-//   useEffect(() => {
-//   const f = async () => {
-//     try {
-//       const response = await fetch("http://localhost:8000/temp")
-
-//       if (!response.ok) {
-//         console.log("Server returned an error:", response.status)
-//         return
-//       }
-
-//       const data = await response.json()
-
-//       console.log(data)
-//     } catch (error) {
-//       console.log("Couldn't connect to network!", error)
-//     }
-//   }
-
-//   f()
-// }, [])
-
 
   return (
     <div className="bg-[#14110F] min-h-screen">
       <Navbar />
-      {/* <AddModal/> */}
-
-
 
         <Routes>
           <Route path="/" element={<Landing />} />

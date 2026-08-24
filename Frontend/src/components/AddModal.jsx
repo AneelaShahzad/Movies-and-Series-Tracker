@@ -3,13 +3,14 @@ import { useContext } from "react";
 import { useWishlist } from "../context/WishlistContext";
 
 function AddModal({ onClose }) {
+  const { addMovies, loading } = useWishlist()
   const [title, setTitle] = useState("");
   const [type, setType] = useState("movie");
   const [status, setStatus] = useState("want_to_watch");
   const [rating, setRating] = useState("");
   const [notes, setNotes] = useState("");
 
-  const {addMovies} = useWishlist()
+  // const {addMovies} = useWishlist()
 
   const handleSubmit =async (e) => {
     e.preventDefault();
@@ -22,7 +23,7 @@ function AddModal({ onClose }) {
       notes: notes || null,
     };
 
-    console.log(movieData);
+    // console.log(movieData);
     const success = await addMovies(movieData)
 
   if (success) {
@@ -178,11 +179,12 @@ function AddModal({ onClose }) {
 
             <button
               type="submit"
+               disabled={loading}
               className="bg-amber text-[#181310] font-display uppercase tracking-wide
                          text-[13px] font-medium px-5 py-2.5 rounded-sm
                          hover:bg-[#f0af52] transition-colors"
             >
-              Add Title
+              {loading ? "Adding..." : "Add Title"}
             </button>
           </div>
 

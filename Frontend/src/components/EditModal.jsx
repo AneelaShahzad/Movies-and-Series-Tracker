@@ -8,7 +8,8 @@ function EditModal({ movie, onClose }) {
   const [rating, setRating] = useState(movie.rating);
   const [notes, setNotes] = useState(movie.notes || "");
 
-  const { updateMovie } = useWishlist();
+  // const { updateMovie } = useWishlist();
+  const { updateMovie, loading } = useWishlist()
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -160,11 +161,12 @@ function EditModal({ movie, onClose }) {
 
             <button
               type="submit"
+              disabled={loading}
               className="bg-amber text-[#181310] font-display uppercase tracking-wide
                          text-[13px] font-medium px-5 py-2.5 rounded-sm
                          hover:bg-[#f0af52]"
             >
-              Save Changes
+             {loading ? "Saving..." : "Save Changes"}
             </button>
           </div>
 

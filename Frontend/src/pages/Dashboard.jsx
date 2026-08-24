@@ -4,7 +4,7 @@ import { useWishlist } from "../context/WishlistContext"
 import {NavLink} from 'react-router-dom'
 
 function Dashboard() {
-  const { movies, loading } = useWishlist()
+  const { movies, loading, error } = useWishlist()
 
   const total = movies.length
 
@@ -28,11 +28,21 @@ function Dashboard() {
     (movie) => movie.status === "want_to_watch"
   ).length
 
-  if (loading) {
-    return <div>Loading...</div>
-  }
-
   const recentMovies = movies.slice(-3)
+  if (loading) {
+  return (
+    <div className="mx-[10%] min-h-screen mt-7 text-stone">
+      Loading your dashboard...
+    </div>
+  )
+  }
+  if (error) {
+  return (
+    <div className="mx-[10%] min-h-screen mt-7 text-red-400">
+      {error}
+    </div>
+  )
+}
 
   return (
     <div className="mx-[10%] min-h-screen mt-7">
@@ -96,8 +106,6 @@ function Dashboard() {
           </NavLink>
         </button>
       </div>
-
-      {/* <DashCard /> */}
       {recentMovies.map((m)=>{
         return <DashCard key={m.id} id={m.id} title={m.title} type={m.type} rating={m.rating} status={m.status} />
       })}

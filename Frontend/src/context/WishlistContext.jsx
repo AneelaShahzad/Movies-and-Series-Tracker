@@ -7,14 +7,17 @@ export function WishlistProvider({ children }) {
   const [movies, setMovies] = useState([])
   const [loading, setLoading] = useState(false)
   const {token, isAuthenticated} = useAuth()
+  const [error, setError] = useState(null)
   
 
   const getMovies = async () => {
-    // const token = localStorage.getItem("access_token")
     setLoading(true)
+    setError(null)
 
     try {
-      const response = await fetch("http://localhost:8000/movies/", {
+       await new Promise(resolve => setTimeout(resolve, 1000))
+      // const response = await fetch("http://localhost:8000/movies/", {
+        const response=await fetch(`${import.meta.env.VITE_API_URL}/movies/`,{
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`
@@ -22,15 +25,17 @@ export function WishlistProvider({ children }) {
       })
 
       const data = await response.json()
-      console.log("API DATA:", data)
+      // console.log("API DATA:", data)
 
       if (!response.ok) {
+        setError(data.detail || "Could not load your list.")
         console.log("Server error:", response.status)
         return
       }
 
       setMovies(data)
     } catch (error) {
+      setError("Could not connect to the server.")
       console.log("Could not connect to backend:", error)
     } finally {
       setLoading(false)
@@ -57,7 +62,7 @@ export function WishlistProvider({ children }) {
       return false
     }
 
-    console.log(data)
+    // console.log(data)
 
     await getMovies()
 
@@ -72,7 +77,6 @@ export function WishlistProvider({ children }) {
     setLoading(false)
   }
 }
-
 
 
 const deleteMovie = async (id) => {
@@ -93,7 +97,7 @@ const deleteMovie = async (id) => {
       return false
     }
 
-    console.log(data)
+    // console.log(data)
 
     await getMovies()
 
@@ -107,8 +111,6 @@ const deleteMovie = async (id) => {
     setLoading(false)
   }
 }
-
-
 
 
 
@@ -142,7 +144,7 @@ const updateMovie = async (id, updatedMovie) => {
       return false
     }
 
-    console.log(data)
+    // console.log(data)
 
     await getMovies()
 
@@ -159,17 +161,6 @@ const updateMovie = async (id, updatedMovie) => {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
   useEffect(() => {
     if (isAuthenticated){
     getMovies()}
@@ -181,6 +172,7 @@ const updateMovie = async (id, updatedMovie) => {
       value={{
         movies,
         loading,
+        error,
         getMovies,
         addMovies,
         deleteMovie,

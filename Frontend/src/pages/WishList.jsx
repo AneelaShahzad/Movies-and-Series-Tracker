@@ -6,7 +6,7 @@ import { useState } from "react";
 function Wishlist() {
 
 
-  const {movies, loading} = useWishlist()
+  const {movies, loading, error} = useWishlist()
   const [showModal, setShowModal] = useState(false)
   const [search,setSearch]=useState("")
   const [typeFilter,setTypeFilter]=useState("all")
@@ -22,23 +22,23 @@ function Wishlist() {
   return matchesSearch && matchesType;
   });
 
-  // if (movies.length===0){
-  //   console.log("empty")
-  //   return
-  // }
-  console.log(movies[1])
-  // console.log("movie id:", movies[0].id)
-
-
+  // console.log(movies[1])
   
   if (loading) {
-  return <div>Loading...</div>
-}
+  return (
+    <div className="mx-[8%] min-h-screen mt-7 text-stone">
+      Loading your list...
+    </div>
+    )
+    }
+  if (error) {
+  return (
+    <div className="mx-[8%] min-h-screen mt-7 text-red-400">
+      {error}
+    </div>
+  )
+  }
 
-  // function openModal(){
-  //   setShowModal(true)
-  //   {<AddModal/>}
-  // }
   return (
 
     <div className=" mx-[8%] min-h-screen mt-7">
@@ -96,8 +96,6 @@ function Wishlist() {
       )}
 
     </div>
-
-
   );
 
 }

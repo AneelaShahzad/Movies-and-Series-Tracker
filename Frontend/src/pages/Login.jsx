@@ -1,4 +1,3 @@
-// src/pages/Login.jsx
 import { Link } from 'react-router-dom';
 import { useState, useContext } from 'react';
 import { useAuth } from '../context/AuthProvider';
@@ -17,7 +16,9 @@ export default function Login() {
 
     const login_func=async()=>{
       try{
-        const response=await fetch("http://localhost:8000/auth/login",{
+        // const response=await fetch("http://localhost:8000/auth/login",
+        const response=await fetch(`${import.meta.env.VITE_API_URL}/auth/login/`,
+          {
           method:"POST",
           headers: {
             "Content-Type": "application/json"
@@ -32,7 +33,6 @@ export default function Login() {
         console.log("Server returned an error:", response.status)
         return}
         
-
         const data=await response.json()
 
         // localStorage.setItem("access_token", data.access_token)

@@ -13,7 +13,8 @@ function Register() {
 
     const submit_func = async () => {
     try {
-      const response = await fetch("http://localhost:8000/auth/register",
+      // const response = await fetch("http://localhost:8000/auth/register",
+        const response=await fetch(`${import.meta.env.VITE_API_URL}/auth/register/`,
         {method:"POST",
         headers:{
           "Content-Type": "application/json"
@@ -32,15 +33,13 @@ function Register() {
 
       const data = await response.json()
 
-      console.log(data)
+      // console.log(data)
     } catch (error) {
       console.log("Couldn't connect to network!", error)
     }
   }
-
     submit_func()
   }
-
 
 
   return (

@@ -6,11 +6,9 @@ import EditModal from "./EditModal"
 
 function WishCard(props){
     const [isDelModal,setDelModal]=useState(false)
-    const {deleteMovie} = useWishlist()
+    // const {deleteMovie} = useWishlist()
     const [isEditModal, setIsEditModal]=useState(false)
-    // const [statusColor,setStatusColor]=useState("")
-
-    // console.log("movie id:", props.id)
+    const { deleteMovie, loading } = useWishlist()
 
     const handleDelete = async () => {
         const success = await deleteMovie(props.id)
@@ -19,10 +17,6 @@ function WishCard(props){
         }
     }
 
-    // const handleEdit = ()=>{
-
-
-    // }
     let statusColor = ""
 
     if (props.status === "completed")
@@ -46,7 +40,7 @@ function WishCard(props){
             <p className="text-[#E8A33D]">{props.rating}</p> 
         </div>
         <div><p className={`${statusColor} py-1`}>{props.status}</p></div>
-        <div><p className="text-stone">{props.disc}</p></div>
+        <div><p className="text-stone">{props.notes}</p></div>
 
         <div className="flex flex-row py-3 gap-2">
             <button onClick={()=>{setIsEditModal(true)}} className="text-cream border border-red rounded-md p-1 px-2">Edit</button>
@@ -54,7 +48,7 @@ function WishCard(props){
         </div>
 
         {isDelModal && (
-        <DelConfirmation onClose={() => setDelModal(false)} title={props.title} onConfirm={handleDelete} />
+        <DelConfirmation onClose={() => setDelModal(false)} title={props.title} onConfirm={handleDelete} loading={loading} />
       )}
 
       {isEditModal && (
