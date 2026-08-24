@@ -29,13 +29,13 @@ function Wishlist() {
     );
   }
 
-  if (error) {
-    return (
-      <div className="mx-4 sm:mx-[8%] min-h-screen mt-7 text-red-400">
-        {error}
-      </div>
-    );
-  }
+  // if (error) {
+  //   return (
+  //     <div className="mx-4 sm:mx-[8%] min-h-screen mt-7 text-red-400">
+  //       {error}
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className="mx-4 sm:mx-[8%] min-h-screen mt-7">
