@@ -14,7 +14,7 @@ class post_new_wish_model(BaseModel):
     notes: str | None = None
 
 class get_wishlist(BaseModel):
-    _id: str
+    id: str
     title: str
     type: Literal["movie", "series"]
     status: Literal[

@@ -19,7 +19,7 @@ def get_all_movies(current_user=Depends(get_current_user)):
             detail="wishlist is empty!"
         )
     for movie in li:
-        movie["_id"] = str(movie["_id"])
+        movie["id"] = str(movie["_id"])
 
     return li
 

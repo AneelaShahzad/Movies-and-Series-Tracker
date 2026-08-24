@@ -49,10 +49,7 @@ def register_user(u: register_post_model):
     }
 
 
-@auth_router.post(
-    "/login",
-    response_model=login_response_jwt
-)
+@auth_router.post("/login",response_model=login_response_jwt)
 def login_user(u: login_post_model):
 
     res = users_coll.find_one({
