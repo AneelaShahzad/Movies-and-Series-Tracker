@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException
+from app.database.connection import users_coll
 
 from app.schemas.auth import (
     register_post_model,
@@ -6,20 +7,16 @@ from app.schemas.auth import (
     login_response_jwt
 )
 
-from app.database.connection import users_coll
-
 from app.services.security import (
     hash_password,
     verify_password,
     create_access_token
 )
 
-
 auth_router = APIRouter(
     prefix="/auth",
     tags=["Authentication"]
 )
-
 
 @auth_router.post("/register")
 def register_user(u: register_post_model):
