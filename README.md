@@ -235,17 +235,18 @@ http://localhost:5173
 ## 📸 Screenshots
 
 ### Landing Page
-![Landing Page](screenshots/landing.png)
+![Landing Page](screenshots/Landing.png)
 
-*Add screenshot here*
+### login
+
+![Landing Page](screenshots/Login.png)
 
 ### Dashboard
-
-*Add screenshot here*
+![Landing Page](screenshots/Dashboard.png)
 
 ### Wishlist
 
-*Add screenshot here*
+![Landing Page](screenshots/Wishlist.png)
 
 ---
 
